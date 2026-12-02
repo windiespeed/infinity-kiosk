@@ -3,6 +3,7 @@ package org.infinityscience.kiosk;
 import android.app.Activity;
 import android.content.Intent;
 import android.provider.Settings;
+import android.view.WindowManager;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -62,6 +63,25 @@ public class KioskLockPlugin extends Plugin {
             } catch (RuntimeException e) {
                 call.reject(e.getMessage(), e);
             }
+        });
+    }
+
+    /**
+     * Sleep mode (src/lib/sleep.js): on = the app's window asks for the lowest backlight
+     * (on many screens that's fully off); off = Android's own brightness again. Needs no
+     * permission and changes no Android setting, so a restart always undoes it.
+     */
+    @PluginMethod
+    public void setScreenDim(PluginCall call) {
+        boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        Activity activity = getActivity();
+        activity.runOnUiThread(() -> {
+            WindowManager.LayoutParams params = activity.getWindow().getAttributes();
+            params.screenBrightness = on
+                ? WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_OFF
+                : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+            activity.getWindow().setAttributes(params);
+            call.resolve();
         });
     }
 
