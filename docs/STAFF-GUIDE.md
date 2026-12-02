@@ -47,6 +47,8 @@ A picture goes into the **Media** library first, then onto an event.
 
 **Settings** holds the visitor timeout, the welcome screen video, the companion website (where the certificate QR code points), the team page address (where the About screen QR code points), **Change the staff PIN**, the **Recovery code**, and **Kiosk lock**. To install an app update, tap **Unlock for maintenance** first; restarting the kiosk locks it again.
 
+**Sleep mode (screen dark, kiosk still on):** **Dashboard → Put the kiosk to sleep now** turns the screen black at its lowest brightness and signs you out. A touch anywhere wakes it to the welcome screen. To have it sleep every night on its own, turn on **Settings → Sleep schedule** and pick the sleep and wake times (the kiosk's own clock). Touched during sleep hours, it wakes and goes back to sleep after 5 minutes untouched. On some screens the backlight stays faintly lit; that's normal, since Android doesn't let apps turn the screen fully off.
+
 **Getting back to Android's home screen** (Infinity Kiosk is the kiosk's Home app, so Home always comes back to it):
 
 1. **Admin → Settings → Kiosk lock.** If it says **Locked**, tap **Unlock for maintenance**.

@@ -16,6 +16,7 @@ export const useKiosk = create((set) => ({
   adminDirty: 0, // > 0 while any admin form has unsaved changes
   previewReturn: null, // admin screen to go back to from a staff preview
   busy: 0, // > 0 while something (like a playing video) should block the idle timer
+  sleeping: false, // sleep mode's black screen is showing (src/hooks/useSleep.js)
 
   update: (patch) => set(patch),
   toggle: (key) => set((s) => ({ [key]: !s[key] })),

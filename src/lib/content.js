@@ -164,6 +164,16 @@ export function settingsProblems(s, c) {
   if (s.teamPage != null && !(isText(s.teamPage) && /^https?:\/\/[^\s/]+\.[^\s]+$/.test(s.teamPage))) {
     p.teamPage = "Enter a full web address starting with https://, or leave it blank.";
   }
+  // Sleep schedule (src/lib/sleep.js): two different times of day, as "HH:MM".
+  if (s.sleep != null) {
+    const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+    if (!isObject(s.sleep)) p.sleepAt = "Set the sleep schedule again.";
+    else if (s.sleep.enabled) {
+      if (!time.test(s.sleep.sleepAt ?? "")) p.sleepAt = "Enter a time to go to sleep.";
+      if (!time.test(s.sleep.wakeAt ?? "")) p.wakeAt = "Enter a time to wake up.";
+      else if (s.sleep.wakeAt === s.sleep.sleepAt) p.wakeAt = "Pick a wake time different from the sleep time.";
+    }
+  }
   return p;
 }
 

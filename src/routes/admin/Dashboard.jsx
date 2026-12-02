@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { useKiosk } from "../../store/useKiosk.js";
+import { useStartOver } from "../../hooks/useStartOver.js";
+import { formatTime } from "../../lib/sleep.js";
 import { useContent } from "../../hooks/useContent.jsx";
 import { exportBackup, importBackup } from "../../lib/backup.js";
 import { buttonClass } from "../../lib/ui.js";
@@ -35,6 +37,15 @@ export default function Dashboard() {
   const [pendingImport, setPendingImport] = useState(null);
   const [busy, setBusy] = useState(false);
   const fileInput = useRef(null);
+  const startOver = useStartOver();
+  const update = useKiosk((s) => s.update);
+  const schedule = content.settings.sleep;
+
+  // Signs staff out and goes to the welcome screen first, so a touch wakes it there.
+  const sleepNow = () => {
+    startOver();
+    update({ sleeping: true });
+  };
 
   // While a backup runs, mark the kiosk busy so the idle timer can't reset to the
   // welcome screen (and sign staff out) partway through a long export or import.
@@ -123,6 +134,22 @@ export default function Dashboard() {
           <Link to="/admin/events" className="text-highlight underline">Review them in Events</Link>
         </p>
       )}
+
+      <section className="mt-10 panel rounded-xl p-6" aria-labelledby="sleep-title">
+        <h2 id="sleep-title" className="text-3xl">Sleep mode</h2>
+        <p className="mt-2 text-text-muted">
+          Turns the screen black at its lowest brightness without powering the kiosk down. A touch anywhere wakes it
+          to the welcome screen. You'll be signed out.{" "}
+          {schedule?.enabled
+            ? `It also sleeps on its own from ${formatTime(schedule.sleepAt)} to ${formatTime(schedule.wakeAt)} every day.`
+            : "To have it sleep on its own every night, set a sleep schedule in "}
+          {!schedule?.enabled && <Link to="/admin/settings" className="text-highlight underline">Settings</Link>}
+          {!schedule?.enabled && "."}
+        </p>
+        <button onClick={sleepNow} disabled={busy} className={buttonClass("primary", "mt-4")}>
+          Put the kiosk to sleep now
+        </button>
+      </section>
 
       <section className="mt-10 panel rounded-xl p-6">
         <h2 className="text-3xl">Backups</h2>
