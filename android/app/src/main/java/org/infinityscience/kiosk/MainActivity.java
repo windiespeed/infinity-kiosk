@@ -13,6 +13,9 @@ import com.getcapacitor.BridgeActivity;
  * - the screen never sleeps while the app is open
  * - Android's status and navigation bars are hidden (a swipe from the edge shows
  *   them briefly, then they hide again)
+ *   The app always draws over the whole screen, including where the bars would be,
+ *   so no empty strip is left at the bottom (see also "SystemBars" in
+ *   capacitor.config.json, which stops Capacitor from reserving that space)
  * - the Android back button/gesture does nothing, so visitors can't leave the app
  *   (the app has its own Back button)
  * The app is also registered as a Home app in AndroidManifest.xml, so once it's set
@@ -49,6 +52,7 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void hideSystemBars() {
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         WindowInsetsControllerCompat controller =
             WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         controller.hide(WindowInsetsCompat.Type.systemBars());
