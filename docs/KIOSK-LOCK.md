@@ -11,6 +11,10 @@ Staff can switch it off for maintenance from **Admin → Settings → Kiosk lock
 
 Without this setup the app works as before: it hides Android's bars and ignores Back,
 but a visitor who swipes in from the edge can still reach Recents and the settings shade.
+The museum kiosk doesn't have the lock yet (the original unit's maker blocked the setup command), so instead
+Android's own **Settings → Display → Navigation Bar** switch is turned off, which stops the
+swipe-up bar. Turn it back on for maintenance; see docs/STAFF-GUIDE.md for ways out of
+Settings while it's off.
 
 ## One-time setup
 
