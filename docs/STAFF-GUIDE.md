@@ -58,7 +58,7 @@ A picture goes into the **Media** library first, then onto an event.
 
 If the button isn't there or doesn't work, plug a USB keyboard into the kiosk and press **Windows key + B** to open the web browser.
 
-**Android's navigation bar is turned off** (Android **Settings → Display → Navigation Bar**, off since December 2, 2026), so visitors can't swipe up to Back, Home or Recents. Turn it back on there before installing an app update or doing other work in Android, and turn it off again when you're done.
+**Android's navigation bar and status bar are turned off** (Android **Settings → Display → Navigation Bar** and **Status Bar**, off since December 2, 2026), so visitors can't swipe up to Back, Home or Recents, or swipe down to quick settings and its Settings gear. Turn the Navigation Bar back on there before installing an app update or doing other work in Android, and turn it off again when you're done.
 
 **Getting out of Android's Settings without the bar:**
 

@@ -99,7 +99,7 @@ web browser.
 
 6. If the kiosk's navigation bar is off (Android **Settings → Display → Navigation Bar**),
    turn it on first so Back and Home are there while you install; turn it off again at the
-   end. Without the bar, RustDesk's phone icon (toolbar) has Back, Home and Recents, and a
+   end. Leave **Status Bar** (same page) off; it blocks the swipe-down quick settings. Without the bar, RustDesk's phone icon (toolbar) has Back, Home and Recents, and a
    right-click in RustDesk is Back.
    Then get to a web browser. Normally: **Admin → Settings → Kiosk lock → Open Android
    settings** (version 1.5 and later; if the kiosk lock is on, tap **Unlock for
