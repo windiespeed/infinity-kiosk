@@ -1,5 +1,11 @@
 {
   "appId": "org.infinityscience.kiosk",
   "appName": "Infinity Kiosk",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "hidden": true,
+      "insetsHandling": "disable"
+    }
+  }
 }
