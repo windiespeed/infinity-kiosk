@@ -70,7 +70,9 @@ export default function App() {
   if (kiosk.sleeping) return <SleepScreen onWake={wake} />;
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
+    // h-screen first: older Android WebViews (before Chrome 108) ignore dvh, and without
+    // a height the welcome screen stops short and leaves an empty strip at the bottom.
+    <div className="flex h-screen flex-col overflow-hidden supports-[height:100dvh]:h-dvh">
       {!inAdmin && !isCompanion && <HiddenAdminTrigger />}
       {!inAdmin && kiosk.adminToken && <PreviewBar />}
       {/* Move content lower leaves the top of the screen empty. With Larger text also on,
