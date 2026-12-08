@@ -14,6 +14,7 @@ import { buttonClass } from "../../lib/ui.js";
 import { DEFAULT_CERTIFICATE_SITE, DEFAULT_TEAM_PAGE } from "../../lib/certificate.js";
 import Field, { inputClass } from "../../components/admin/Field.jsx";
 import ConfirmDialog from "../../components/admin/ConfirmDialog.jsx";
+import { SLEEP_AGAIN_MINUTES } from "../../lib/sleep.js";
 import { kioskLockStatus, lockKiosk, openAndroidSettings, removeKioskLock, unlockKiosk } from "../../lib/kioskLock.js";
 
 const toForm = (s) => ({
@@ -23,6 +24,9 @@ const toForm = (s) => ({
   attractVideo: s.attractVideo ?? "",
   certificateSite: s.certificateSite ?? "",
   teamPage: s.teamPage ?? "",
+  sleepEnabled: Boolean(s.sleep?.enabled),
+  sleepAt: s.sleep?.sleepAt ?? "18:00",
+  wakeAt: s.sleep?.wakeAt ?? "08:00",
 });
 
 // An empty field must not read as 0 (that would show the idle prompt nonstop).
@@ -51,6 +55,7 @@ export default function Settings() {
       attractVideo: form.attractVideo || null,
       certificateSite: form.certificateSite.trim() || null,
       teamPage: form.teamPage.trim() || null,
+      sleep: { enabled: form.sleepEnabled, sleepAt: form.sleepAt, wakeAt: form.wakeAt },
     };
     const found = settingsProblems(settings, content);
     setProblems(found);
@@ -138,6 +143,38 @@ export default function Settings() {
             </select>
           )}
         </Field>
+
+        <fieldset className="mt-6">
+          <legend className="text-2xl">Sleep schedule</legend>
+          <p className="mt-1 text-text-muted">
+            Every day at the sleep time the screen goes black at its lowest brightness, and at the wake time it comes
+            back to the welcome screen. A touch wakes it in between; it goes back to sleep after{" "}
+            {SLEEP_AGAIN_MINUTES} minutes untouched. Uses the kiosk's clock.
+          </p>
+          <label className="mt-4 flex items-center gap-3 text-lg">
+            <input
+              type="checkbox"
+              checked={form.sleepEnabled}
+              onChange={(e) => setForm({ ...form, sleepEnabled: e.target.checked })}
+              className="size-6 accent-[var(--color-accent)]"
+            />
+            Sleep on a schedule
+          </label>
+          {form.sleepEnabled && (
+            <div className="flex flex-wrap gap-6">
+              <div className="w-60">
+                <Field id="set-sleepAt" label="Go to sleep at" error={problems.sleepAt}>
+                  {(props) => <input {...props} type="time" value={form.sleepAt} onChange={set("sleepAt")} className={inputClass} />}
+                </Field>
+              </div>
+              <div className="w-60">
+                <Field id="set-wakeAt" label="Wake up at" error={problems.wakeAt}>
+                  {(props) => <input {...props} type="time" value={form.wakeAt} onChange={set("wakeAt")} className={inputClass} />}
+                </Field>
+              </div>
+            </div>
+          )}
+        </fieldset>
 
         <Field
           id="set-certificateSite"

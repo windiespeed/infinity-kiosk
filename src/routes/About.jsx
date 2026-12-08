@@ -45,7 +45,7 @@ export default function About() {
           <p className={`mt-1 text-base ${tight ? "sr-only" : ""}`}>
             This exhibit was built by Mississippi Coding Academies technologists for INFINITY Science Center.
           </p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {TEAM.map((member, i) => (
               <li key={member.name}>
                 <button

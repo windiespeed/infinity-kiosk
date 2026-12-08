@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { useContent } from "./hooks/useContent.jsx";
 import { useIdleTimer } from "./hooks/useIdleTimer.js";
+import { useSleep } from "./hooks/useSleep.js";
 import { useStartOver } from "./hooks/useStartOver.js";
 import { useKiosk } from "./store/useKiosk.js";
 import HiddenAdminTrigger from "./components/HiddenAdminTrigger.jsx";
@@ -10,6 +11,7 @@ import A11yPanel from "./components/A11yPanel.jsx";
 import IdleModal from "./components/IdleModal.jsx";
 import PageStatus from "./components/PageStatus.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
+import SleepScreen from "./components/SleepScreen.jsx";
 import Attract from "./routes/Attract.jsx";
 import EraOverview from "./routes/EraOverview.jsx";
 import EraScreen from "./routes/EraScreen.jsx";
@@ -58,8 +60,19 @@ export default function App() {
     onReset: startOver,
   });
 
+  const wake = useSleep({
+    schedule: content?.settings?.sleep,
+    // Never on admin screens or the phone pages, and never on the companion website.
+    enabled: !inAdmin && !onPhonePage && !isCompanion,
+  });
+
+  // While asleep nothing else is drawn, so the welcome video and animations stop.
+  if (kiosk.sleeping) return <SleepScreen onWake={wake} />;
+
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
+    // h-screen first: older Android WebViews (before Chrome 108) ignore dvh, and without
+    // a height the welcome screen stops short and leaves an empty strip at the bottom.
+    <div className="flex h-screen flex-col overflow-hidden supports-[height:100dvh]:h-dvh">
       {!inAdmin && !isCompanion && <HiddenAdminTrigger />}
       {!inAdmin && kiosk.adminToken && <PreviewBar />}
       {/* Move content lower leaves the top of the screen empty. With Larger text also on,
