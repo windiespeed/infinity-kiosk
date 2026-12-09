@@ -58,6 +58,14 @@ A picture goes into the **Media** library first, then onto an event.
 
 If the button isn't there or doesn't work, plug a USB keyboard into the kiosk and press **Windows key + B** to open the web browser.
 
+**Android's navigation bar and status bar are turned off** (Android **Settings → Display → Navigation Bar** and **Status Bar**, off since December 2, 2026), so visitors can't swipe up to Back, Home or Recents, or swipe down to quick settings and its Settings gear. Turn the Navigation Bar back on there before installing an app update or doing other work in Android, and turn it off again when you're done.
+
+**Getting out of Android's Settings without the bar:**
+
+- **Through RustDesk:** click the phone icon in the RustDesk toolbar and click **Home** (Home always opens Infinity Kiosk). A right-click in the RustDesk window also works as **Back**.
+- **In person:** with a USB keyboard, **Esc** works as Back.
+- **Either way:** restarting the kiosk opens Infinity Kiosk by itself. Check RustDesk's **Start on boot** is on first, or remote access is lost until someone taps it in person.
+
 **Remote access (RustDesk):** ask Windie for the kiosk's RustDesk ID and password, or see the printed staff guide. They are kept out of this public repo.
 
 **Keep the PIN and recovery code** somewhere safe, away from the kiosk. If both are lost, getting back in means erasing the kiosk.
