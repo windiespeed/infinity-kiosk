@@ -97,7 +97,11 @@ web browser.
 
 **On the kiosk (through RustDesk or in person)**
 
-6. Get to a web browser. Normally: **Admin → Settings → Kiosk lock → Open Android
+6. If the kiosk's navigation bar is off (Android **Settings → Display → Navigation Bar**),
+   turn it on first so Back and Home are there while you install; turn it off again at the
+   end. Leave **Status Bar** (same page) off; it blocks the swipe-down quick settings. Without the bar, RustDesk's phone icon (toolbar) has Back, Home and Recents, and a
+   right-click in RustDesk is Back.
+   Then get to a web browser. Normally: **Admin → Settings → Kiosk lock → Open Android
    settings** (version 1.5 and later; if the kiosk lock is on, tap **Unlock for
    maintenance** first). If Infinity Kiosk is the Home app, switch it back to the original
    launcher under **Apps → Default apps → Home app**, so that Home shows Android's apps.
@@ -152,6 +156,17 @@ data).
   to switch to the content built into the new version; the old content is kept as a saved
   version, and the PIN, recovery code and uploaded photos stay. To keep changes made on
   the kiosk, import a backup made with the new version afterwards.
+
+## Older Android WebViews
+
+The replacement kiosk (December 2026) has an older built-in web engine (Android System
+WebView) than the laptop browsers we test in, and it shows the app at 1280x720 page pixels
+rather than 1920x1080. Newer CSS that it doesn't understand is silently ignored: `100dvh`
+was, which left an empty strip at the bottom of every screen until PR #134 added a
+`100vh` fallback. When using newer CSS (`dvh`/`svh`, `cqh`, `:has()`, container queries),
+add a fallback that older browsers understand. Capacitor's system-bar padding is also
+turned off in `capacitor.config.json` (`SystemBars.insetsHandling: "disable"`, PR #132),
+since the kiosk hides Android's bars.
 
 ## Where things live on the kiosk
 
