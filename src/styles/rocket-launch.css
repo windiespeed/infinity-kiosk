@@ -1,4 +1,41 @@
 
+:root {
+  --rocket-fade-desktop: linear-gradient(
+    to bottom,
+    black 0%,
+    black 78%,
+    transparent 100%
+  );
+
+  --rocket-fade-laptop: linear-gradient(
+    to bottom,
+    black 0%,
+    black 50%,
+    rgba(0, 0, 0, 0.9) 65%,
+    rgba(0, 0, 0, 0.65) 80%,
+    rgba(0, 0, 0, 0.3) 92%,
+    transparent 100%
+  );
+
+--rocket-fade-tablet: linear-gradient(
+  to bottom,
+  black 0%,
+  black 45%,
+  rgba(0, 0, 0, 0.85) 60%,
+  rgba(0, 0, 0, 0.6) 75%,
+  rgba(0, 0, 0, 0.3) 90%,
+  transparent 100%
+);
+
+  --rocket-fade-phone: linear-gradient(
+    to bottom,
+    black 0%,
+    black 60%,
+    rgba(0, 0, 0, 0.7) 75%,
+    transparent 100%
+  );
+}
+
 .rocket-launch {
   position: fixed;
   inset: 0;
@@ -40,18 +77,9 @@
   transform: translateX(-50%);
   animation: rocket-liftoff 2.8s
     cubic-bezier(0.22, 0.61, 0.36, 1) both;
-    -webkit-mask-image: linear-gradient(
-  to bottom,
-  black 0%,
-  black 78%,
-  transparent 100%
-);
-mask-image: linear-gradient(
-  to bottom,
-  black 0%,
-  black 78%,
-  transparent 100%
-);
+
+  -webkit-mask-image: var(--rocket-fade-desktop);
+  mask-image: var(--rocket-fade-desktop);
 }
 
 .rocket-launch__caption {
@@ -92,7 +120,6 @@ html[data-motion="reduce"] .rocket-launch__caption {
   }
 }
 
-
 @keyframes rocket-liftoff {
   0% {
     opacity: 0;
@@ -108,7 +135,6 @@ html[data-motion="reduce"] .rocket-launch__caption {
     transform: translate(-50%, -28vh) scale(1);
   }
 }
-
 
 @keyframes launch-glow {
   0% {
@@ -145,22 +171,32 @@ html[data-motion="reduce"] .rocket-launch__caption {
   }
 }
 
+/* MacBook and larger laptop */
+@media (min-width: 1200px) and (max-width: 1800px) {
+  .rocket-launch__image {
+    height: 100vh;
+    object-position: center bottom;
+    -webkit-mask-image: var(--rocket-fade-laptop);
+    mask-image: var(--rocket-fade-laptop);
+  }
+}
+
+/* Tablet portrait */
+@media (min-width: 901px) and (max-width: 1100px) and (min-height: 1100px) {
+  .rocket-launch__image {
+    height: 100vh;
+    object-position: center bottom;
+    -webkit-mask-image: var(--rocket-fade-tablet);
+    mask-image: var(--rocket-fade-tablet);
+  }
+}
+
+/* Phones */
 @media (max-width: 600px) {
   .rocket-launch__image {
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      black 0%,
-      black 60%,
-      rgba(0, 0, 0, 0.7) 75%,
-      transparent 100%
-    );
-
-    mask-image: linear-gradient(
-      to bottom,
-      black 0%,
-      black 60%,
-      rgba(0, 0, 0, 0.7) 75%,
-      transparent 100%
-    );
+    bottom: 5vh;
+    object-position: center bottom;
+    -webkit-mask-image: var(--rocket-fade-phone);
+    mask-image: var(--rocket-fade-phone);
   }
 }
