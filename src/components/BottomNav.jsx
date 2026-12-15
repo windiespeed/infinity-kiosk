@@ -17,6 +17,9 @@ const LINKS = [
 // Layout: Back on the left, main sections in the middle, Start over and
 // Accessibility on the right. Back stays in the same spot on every screen
 // (hidden, not removed, on top-level screens) so nothing shifts around.
+// On phones (under 640px) the bar stacks into even rows that fit the width:
+// Back across the top, the four sections in one row, then Start over and
+// Accessibility side by side.
 export default function BottomNav() {
   const { pathname } = useLocation();
   const content = useContent();
@@ -34,7 +37,7 @@ export default function BottomNav() {
     <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-3 lg:flex-nowrap border-t border-accent/40 bg-bg-glow/95 px-4 py-3">
       {/* On wide screens the bar stays one row: a long Back label like "Back to
           The International Space Station" wraps inside its button instead. */}
-      <div className="min-w-[11rem] lg:min-w-0">
+      <div className={`w-full sm:w-auto sm:min-w-[11rem] lg:min-w-0 ${parent ? "" : "hidden sm:block"}`}>
         {parent && (
           // With Larger text a long label like "Back to The Apollo Missions" would wrap
           // to four lines and make the bar taller, so it shows just "Back" (screen
@@ -42,19 +45,19 @@ export default function BottomNav() {
           <Link
             to={parent.to}
             aria-label={largeText ? parent.label : undefined}
-            className={buttonClass("primary", "leading-tight")}
+            className={buttonClass("primary", "w-full leading-tight sm:w-auto")}
           >
             <span aria-hidden="true">‹</span> {largeText ? "Back" : parent.label}
           </Link>
         )}
       </div>
 
-      <ul className="flex shrink-0 flex-wrap justify-center gap-3">
+      <ul className="grid w-full grid-cols-4 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:justify-center sm:gap-3">
         {links.map((link) => (
           <li key={link.to}>
             <NavLink
               to={link.to}
-              className={({ isActive }) => buttonClass("secondary", `lg:px-4 ${isActive ? "border-highlight" : ""}`)}
+              className={({ isActive }) => buttonClass("secondary", `w-full px-2 sm:w-auto sm:px-6 lg:px-4 ${isActive ? "border-highlight" : ""}`)}
             >
               {link.label}
             </NavLink>
@@ -62,7 +65,7 @@ export default function BottomNav() {
         ))}
       </ul>
 
-      <div className="flex shrink-0 gap-3">
+      <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:gap-3">
         <button onClick={() => setConfirming(true)} className={buttonClass("secondary")}>
           Start over
         </button>
