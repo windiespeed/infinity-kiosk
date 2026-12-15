@@ -146,20 +146,28 @@ html[data-motion="reduce"] .rocket-launch__caption {
 }
 
 @media (max-width: 600px) {
+  /* On phones the picture is much shorter than its 90vh box (object-fit:
+     contain leaves empty space above and below it), so the smoke's flat bottom
+     edge sits mid-screen and a fade measured on the box barely touches it.
+     Shrink the box to the picture so the fade runs over the smoke itself. */
   .rocket-launch__image {
+    height: auto;
+    aspect-ratio: 2 / 3;
+    bottom: 0;
+
     -webkit-mask-image: linear-gradient(
       to bottom,
       black 0%,
-      black 60%,
-      rgba(0, 0, 0, 0.7) 75%,
+      black 55%,
+      rgba(0, 0, 0, 0.6) 75%,
       transparent 100%
     );
 
     mask-image: linear-gradient(
       to bottom,
       black 0%,
-      black 60%,
-      rgba(0, 0, 0, 0.7) 75%,
+      black 55%,
+      rgba(0, 0, 0, 0.6) 75%,
       transparent 100%
     );
   }
