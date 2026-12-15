@@ -45,7 +45,7 @@ export default function Library() {
 
   return (
     <div className="p-10">
-      <h1 className="text-6xl">Image library</h1>
+      <h1 className="text-6xl max-sm:text-4xl">Image library</h1>
 
       <div
         role="group"

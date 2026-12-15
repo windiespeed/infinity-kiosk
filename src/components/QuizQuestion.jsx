@@ -7,6 +7,7 @@ import ReadAloudButton from "./ReadAloudButton.jsx";
 // Laid out to fit the screen above the bottom bar with no scrolling: the
 // question on top, the four answers in a 2 x 2 grid, and the result in a strip
 // along the bottom that is always there, so nothing moves when it fills in.
+// On phones the result strip stacks: the explanation, then a full-width button.
 export default function QuizQuestion({
   title,
   question,
@@ -115,7 +116,7 @@ export default function QuizQuestion({
         tabIndex={-1}
         aria-live="polite"
         aria-atomic="true"
-        className={`flex shrink-0 items-center gap-6 rounded-xl ${tight ? "min-h-[12vh]" : compact ? "min-h-[16vh]" : "min-h-[20vh]"} border-2 border-text-muted/50 px-6 py-4 focus:outline-none focus:ring-2 focus:ring-highlight`}
+        className={`flex shrink-0 flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-6 rounded-xl ${tight ? "min-h-[12vh]" : compact ? "min-h-[16vh]" : "min-h-[20vh]"} border-2 border-text-muted/50 px-6 py-4 focus:outline-none focus:ring-2 focus:ring-highlight`}
       >
         {!answered ? (
           <p className={`w-full text-center text-text-muted ${compact ? "text-lg" : "text-xl"}`}>
@@ -123,7 +124,7 @@ export default function QuizQuestion({
           </p>
         ) : (
           <>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 sm:flex-1">
               {isCorrect ? (
                 <h2 className="text-2xl font-bold text-success">
                   <span aria-hidden="true">✓ </span>

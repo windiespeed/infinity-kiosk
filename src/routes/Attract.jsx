@@ -42,7 +42,7 @@ export default function Attract() {
     return () => clearTimeout(timer);
   }, []);
   return (
-    <div className="relative flex h-full flex-col justify-between overflow-hidden p-10">
+    <div className="relative flex h-full flex-col justify-between overflow-hidden p-10 phone:h-auto phone:min-h-full max-sm:gap-8 max-sm:px-5 max-sm:py-6">
       {/* Welcome video (chosen in Admin > Settings), faded into the upper right. With
           Reduce motion on, or if the video can't play, its poster image shows instead. */}
       {attractVideo && (reduceMotion || videoFailed) && posterSrc && (
@@ -105,20 +105,20 @@ export default function Attract() {
           so it gets no mask or effects. Use of the NASA insignia still needs museum review.
           The Infinity logo has white lettering so it reads on the dark background, and its
           alt is empty because the heading below already says the name. */}
-      <div className="pointer-events-none absolute inset-x-8 top-8 z-10 flex items-center justify-between">
-        <img src={nasaMeatball} alt="NASA" draggable="false" className="h-36" />
-        <img src={infinityLogo} alt="" aria-hidden="true" draggable="false" className="relative z-10 h-16" />
+      <div className="pointer-events-none absolute inset-x-8 top-8 z-10 flex phone:inset-x-5 phone:top-5 items-center justify-between">
+        <img src={nasaMeatball} alt="NASA" draggable="false" className="h-36 phone:h-20" />
+        <img src={infinityLogo} alt="" aria-hidden="true" draggable="false" className="relative z-10 h-16 phone:h-9" />
       </div>
 
-      <header className="relative z-10 pt-[6vh] text-center">
-        <p className="font-display text-2xl tracking-[0.2em] text-accent uppercase">
+      <header className="relative z-10 pt-[6vh] text-center phone:pt-24">
+        <p className="font-display text-2xl tracking-[0.2em] text-accent uppercase max-sm:text-base">
           Infinity Science Center
         </p>
-        <h1 className="mx-auto mt-4 max-w-[22ch] text-7xl">
+        <h1 className="mx-auto mt-4 max-w-[22ch] text-7xl max-sm:text-4xl">
           The history of spaceflight
         </h1>
         <GoldRule className="mt-6 justify-center" />
-        <p className="m-6 font-display text-3xl text-accent">
+        <p className="m-6 font-display text-3xl text-accent max-sm:mx-0 max-sm:text-xl">
           From the first satellites to tomorrow's missions
         </p>
       </header>
@@ -131,7 +131,7 @@ export default function Attract() {
           <li>
             <Link
               to="/timeline"
-              className={buttonClass("primary", "w-full min-h-24 text-2xl")}
+              className={buttonClass("primary", "w-full min-h-24 text-2xl max-sm:min-h-16 max-sm:text-xl")}
             >
               Explore the timeline
             </Link>
@@ -139,7 +139,7 @@ export default function Attract() {
           <li>
             <Link
               to="/library"
-              className={buttonClass("secondary", "w-full min-h-24 text-2xl")}
+              className={buttonClass("secondary", "w-full min-h-24 text-2xl max-sm:min-h-16 max-sm:text-xl")}
             >
               Browse images
             </Link>
@@ -147,7 +147,7 @@ export default function Attract() {
           <li>
             <Link
               to="/quiz"
-              className={buttonClass("secondary", "w-full min-h-24 text-2xl")}
+              className={buttonClass("secondary", "w-full min-h-24 text-2xl max-sm:min-h-16 max-sm:text-xl")}
             >
               Test your knowledge
             </Link>
