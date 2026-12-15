@@ -144,3 +144,23 @@ html[data-motion="reduce"] .rocket-launch__caption {
     animation: none;
   }
 }
+
+@media (max-width: 600px) {
+  .rocket-launch__image {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 60%,
+      rgba(0, 0, 0, 0.7) 75%,
+      transparent 100%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 60%,
+      rgba(0, 0, 0, 0.7) 75%,
+      transparent 100%
+    );
+  }
+}
