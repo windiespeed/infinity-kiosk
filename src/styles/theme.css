@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Phones: portrait (under 640px wide) or landscape (under 500px tall). The kiosk
+   (1280x720 and 1920x1080) never matches, so phone: classes don't change it. */
+@custom-variant phone {
+  @media (max-width: 639.98px) {
+    @slot;
+  }
+  @media (max-height: 500px) {
+    @slot;
+  }
+}
+
 /*
   THEME TOKENS: the only place colors are defined.
   When the museum sends its brand colors, change the hex values below,

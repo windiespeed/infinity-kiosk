@@ -26,7 +26,7 @@ export default function About() {
   const shortAddress = url.replace(/^https?:\/\//, "");
 
   return (
-    <div className={`flex min-h-full flex-col px-10 ${compact ? "gap-3 py-3" : "gap-4 py-4"}`}>
+    <div className={`flex min-h-full flex-col px-10 max-sm:px-5 ${compact ? "gap-3 py-3" : "gap-4 py-4"}`}>
       <header>
         <h1 className={compact ? "text-4xl" : "text-5xl"}>About this exhibit</h1>
         <GoldRule className="mt-3" />

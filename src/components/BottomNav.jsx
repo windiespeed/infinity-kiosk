@@ -19,7 +19,7 @@ const LINKS = [
 // (hidden, not removed, on top-level screens) so nothing shifts around.
 // On phones (under 640px) the bar stacks into even rows that fit the width:
 // Back across the top, the four sections in one row, then Start over and
-// Accessibility side by side.
+// Accessibility side by side. Phones held sideways keep it to one row.
 export default function BottomNav() {
   const { pathname } = useLocation();
   const content = useContent();
@@ -34,10 +34,10 @@ export default function BottomNav() {
   );
 
   return (
-    <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-3 lg:flex-nowrap border-t border-accent/40 bg-bg-glow/95 px-4 py-3">
+    <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-3 lg:flex-nowrap sm:phone:flex-nowrap sm:phone:py-2 border-t border-accent/40 bg-bg-glow/95 px-4 py-3">
       {/* On wide screens the bar stays one row: a long Back label like "Back to
           The International Space Station" wraps inside its button instead. */}
-      <div className={`w-full sm:w-auto sm:min-w-[11rem] lg:min-w-0 ${parent ? "" : "hidden sm:block"}`}>
+      <div className={`w-full sm:w-auto sm:min-w-[11rem] lg:min-w-0 sm:phone:min-w-0 ${parent ? "" : "hidden sm:block"}`}>
         {parent && (
           // With Larger text a long label like "Back to The Apollo Missions" would wrap
           // to four lines and make the bar taller, so it shows just "Back" (screen
@@ -45,7 +45,7 @@ export default function BottomNav() {
           <Link
             to={parent.to}
             aria-label={largeText ? parent.label : undefined}
-            className={buttonClass("primary", "w-full leading-tight sm:w-auto")}
+            className={buttonClass("primary", "w-full leading-tight sm:w-auto sm:phone:px-3")}
           >
             <span aria-hidden="true">‹</span> {largeText ? "Back" : parent.label}
           </Link>
@@ -57,7 +57,7 @@ export default function BottomNav() {
           <li key={link.to}>
             <NavLink
               to={link.to}
-              className={({ isActive }) => buttonClass("secondary", `w-full px-2 sm:w-auto sm:px-6 lg:px-4 ${isActive ? "border-highlight" : ""}`)}
+              className={({ isActive }) => buttonClass("secondary", `w-full px-2 sm:w-auto sm:px-6 lg:px-4 sm:phone:px-3 ${isActive ? "border-highlight" : ""}`)}
             >
               {link.label}
             </NavLink>
@@ -66,10 +66,10 @@ export default function BottomNav() {
       </ul>
 
       <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:gap-3">
-        <button onClick={() => setConfirming(true)} className={buttonClass("secondary")}>
+        <button onClick={() => setConfirming(true)} className={buttonClass("secondary", "sm:phone:px-3")}>
           Start over
         </button>
-        <button onClick={() => toggle("a11yOpen")} aria-expanded={a11yOpen} className={buttonClass("primary")}>
+        <button onClick={() => toggle("a11yOpen")} aria-expanded={a11yOpen} className={buttonClass("primary", "sm:phone:px-3")}>
           Accessibility
         </button>
       </div>

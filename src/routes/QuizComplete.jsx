@@ -90,7 +90,7 @@ export default function QuizComplete() {
   return (
     <div
       ref={rootRef}
-      className="flex h-full min-h-0 items-center justify-center p-6 [container-type:size]"
+      className="flex h-full min-h-0 items-center justify-center p-6 [container-type:size] phone:h-auto phone:min-h-full phone:[container-type:normal]"
       style={{ "--text-scale": largeText ? 1.25 : 1 }}
     >
       <div className="flex flex-col items-center gap-6 text-center landscape:flex-row landscape:gap-10 landscape:text-left">

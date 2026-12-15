@@ -14,9 +14,9 @@ export default function EraOverview() {
   const { compact, tight } = useCompact();
 
   return (
-    <div className={`flex min-h-full flex-col justify-between px-10 ${compact ? "gap-2 py-2" : "gap-6 py-6"}`}>
+    <div className={`flex min-h-full flex-col justify-between px-10 max-sm:px-5 ${compact ? "gap-2 py-2" : "gap-6 py-6"}`}>
       <header>
-        <h1 className={compact ? "text-4xl" : "text-7xl"}>The history of spaceflight</h1>
+        <h1 className={compact ? "text-4xl" : "text-7xl max-sm:text-4xl"}>The history of spaceflight</h1>
         <GoldRule className={compact ? "mt-3" : "mt-5"} />
         {!tight && (
           <p className={`font-display text-accent ${compact ? "mt-3 text-2xl" : "mt-5 text-3xl"}`}>Choose an era to explore</p>
