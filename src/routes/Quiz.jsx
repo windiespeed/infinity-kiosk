@@ -119,7 +119,7 @@ function QuizRun({ title, intro, startLabel, pickQuestions, eraId, children }) {
 
   return (
     <div
-      className={`flex h-full min-h-0 flex-col items-center justify-center text-center ${
+      className={`flex h-full min-h-0 flex-col items-center justify-center text-center phone:h-auto phone:min-h-full ${
         compact ? "gap-2 px-4 py-2" : "gap-6 p-6 sm:p-10"
       }`}
     >

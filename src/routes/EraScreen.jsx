@@ -72,13 +72,13 @@ export default function EraScreen() {
   const eventPath = (ev) => `/era/${era.id}/event/${ev.id}`;
 
   return (
-    <div className={`flex min-h-full flex-col justify-between px-10 ${compact ? "gap-2 py-2" : "gap-4 py-5"}`}>
+    <div className={`flex min-h-full flex-col justify-between px-10 max-sm:px-5 ${compact ? "gap-2 py-2" : "gap-4 py-5"}`}>
       {/* Larger text / Move content lower leave less room, so the header gets smaller
           and drops the subtitle and intro paragraph to keep the
           event cards on screen. */}
       <header>
         <p className={`font-display font-bold text-accent ${compact ? "text-xl" : "text-2xl"}`}>{eraYears(era)}</p>
-        <h1 className={`mt-1 ${compact ? "text-4xl" : "text-5xl"}`}>{era.title}</h1>
+        <h1 className={`mt-1 break-words max-sm:text-3xl ${compact ? "text-4xl" : "text-5xl"}`}>{era.title}</h1>
         <GoldRule className={compact ? "mt-3" : "mt-4"} />
         {!compact && (
           <p className={`max-w-[50ch] font-display text-accent mt-3 text-2xl`}>{era.subtitle}</p>
